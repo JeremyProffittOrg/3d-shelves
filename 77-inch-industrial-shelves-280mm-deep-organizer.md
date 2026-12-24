@@ -4,7 +4,7 @@ Integral organizer on the existing industrial rail shelf. All openings face forw
 
 ## Dimensions
 - Shelf footprint: 280 x 230 mm.
-- Complete bounding box: X 0..280, Y 0..230, Z -50..207.8847 mm (257.8847 mm total height).
+- Complete bounding box: X 0..280, Y 0..230, Z -25..207.8847 mm (232.8847 mm total height).
 - Organizer face: 280 mm across x 127 mm along the slope.
 - Pens: 4 columns x 5 rows, 20 holes; 12.7 mm diameter, 12.7 mm clear gaps (25.4 mm pitch).
 - Square pockets: 3 columns x 2 rows; 50.8 x 50.8 mm clear openings; 6.35 mm clear gaps.
@@ -78,7 +78,7 @@ The mesh check tests manifold edges, consistent face winding, one connected comp
 | front_ledge_round_mm | 0.75 |
 | drop_a_offset_from_back_mm | 65 |
 | drop_a_thickness_mm | 5 |
-| rear_wall_height_mm | is_undef(rear_wall_height_override) ? 50 : rear_wall_height_override |
+| rear_wall_height_mm | is_undef(rear_wall_height_override) ? 25 : rear_wall_height_override |
 | drop_a_round_mm | 1 |
 | border_ridge_mm | is_undef(border_ridge_override)  ? 16 : border_ridge_override |
 | border_depth_mm | is_undef(border_depth_override)  ? 22 : border_depth_override |

@@ -29,7 +29,7 @@ print(json.dumps(result))
 assert all(lo[i]>=bedlo[i]-0.01 and hi[i]<=bedhi[i]+0.01 for i in range(3)), 'model outside build volume'
 assert abs(lo[2])<0.01,'model not resting on build plate'
 assert cfg.get('printer_model') in ['Bambu Lab H2D','Bambu Lab H3C'],'wrong printer profile'
-assert all(abs(a-b)<0.02 for a,b in zip(sorted([hi[0]-lo[0],hi[1]-lo[1]]),[230,280])) and abs(hi[2]-lo[2]-257.884736)<0.02,'unexpected dimensions'
+assert all(abs(a-b)<0.02 for a,b in zip(sorted([hi[0]-lo[0],hi[1]-lo[1]]),[230,280])) and abs(hi[2]-lo[2]-232.884736)<0.02,'unexpected dimensions'
 # The single-material mesh must fit at least one individual nozzle reach area.
 regions=cfg.get('extruder_printable_area',[])
 if regions:
@@ -106,7 +106,7 @@ for(let col=0;col<3;col++)for(let row=0;row<2;row++){
  for(const [du,dv] of [[0,0],[25.3,25.3],[-25.3,25.3],[25.3,-25.3],[-25.3,-25.3]])depthAt(u+du,v+dv,101.6);
  depthAt(u+25.5,v,0);depthAt(u,v+25.5,0);
 }
-for(let k=0;k<3;k++){assert.ok(Math.abs(lo[k]-[0,0,-50][k])<0.01);assert.ok(Math.abs(hi[k]-[280,230,10+31.75+(127+107.95)*c][k])<0.01)}
+for(let k=0;k<3;k++){assert.ok(Math.abs(lo[k]-[0,0,-25][k])<0.01);assert.ok(Math.abs(hi[k]-[280,230,10+31.75+(127+107.95)*c][k])<0.01)}
 // Mounting gap is clear, rear wall starts at y=160 and front wall at y=122.
 assert.ok(Math.abs(firstHit([75,150,-5],[0,1,0])-10)<0.01);
 assert.ok(Math.abs(firstHit([75,150,-5],[0,-1,0])-6)<0.01);

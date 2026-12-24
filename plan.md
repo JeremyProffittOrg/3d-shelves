@@ -7,6 +7,7 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-24: "make it 25mm and reopen it as a single print, all black pla with supports"
 2026-11-23 request: "so take the 300mm long 200mm deep, and let's add a stack on top of it with pen holder and orginizers at a 45 degree opening, let's do 4 rows of pen holes, 1/2 inch each with 1/2 beween and 4 inches deep, 5 tall, and multiple orginizer square cut outs 2 inches squared 4 inches deep, 1/4 inches appart for the rest of the space and height. open in bambu labs"
 2026-11-23 clarification response: "yes".
 
@@ -108,3 +109,16 @@ Files: organizer SCAD, corresponding Markdown, README design section, verify-org
 
 - Final 20 mm revision release run 45302194220 reached completed/success; latest tag equals e7400571f0bd22825ee7d482753f0e0fcb451b6b and all three expected STL/PNG assets are present and nonempty. Receipt build/organizer/shallow-release.json.
 - Superseded 100 mm release run 45301866176 was still installing OpenSCAD after the latest revision finished. Requested cancellation through GitHub API (HTTP 202) to prevent an obsolete release replacing the latest model. Authentication used configured Git credential helper only in process memory; no credentials were printed or stored.
+
+## rear-wall — Shorten the organizer rear mounting wall
+### black-pla — Verify and open one supported H2D plate
+depends on: shallow-front-bins
+- [x] rear-drop — 25 mm rear drop with 16 mm gap and unchanged 10 mm front drop.
+- [x] single-plate — Use Big Bertha, black PLA Tough+ for model and supports, left 0.8 mm nozzle, 0.56 mm layers. Do not print.
+
+## Execution log — rear-wall
+2026-12-24 in C:/dev/3d-shelves
+- "C:/Program Files/OpenSCAD/openscad.com" -o build/stl/77-inch-industrial-shelves-280mm-deep-organizer.stl --export-format binstl 77-inch-industrial-shelves-280mm-deep-organizer.scad passed. Regenerated front and rear views.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-280mm-deep-organizer.stl passed 207 measurement rays. One watertight component, Z -25 to 207.8847.
+- Reused Metadata/project_settings.config from build/organizer/support-comparison/Shelf-PLA-Supports.3mf on the new centered mesh. Bambu Studio --slice 0 --export-3mf Shelf-25mm-Black-PLA.3mf returned 0. Total 30h 18m 28s and 2546.05 g GFA10 for part and supports.
+- node verify-organizer.mjs build/organizer/h2d-25mm/Shelf-25mm-Black-PLA.3mf passed. Plate bounds 35..315, 45..275, 0..232.884736. Opened by CLI, PID 46740.

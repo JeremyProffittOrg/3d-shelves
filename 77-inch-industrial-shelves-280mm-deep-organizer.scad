@@ -18,7 +18,7 @@
  * | shelf_body   | [0,    0,    0]  | [280, 230,  10]  | (sits on bar)     |
  * | back_wall    | [0,  225,   10]  | [280,   5,  50]  | shelf_body top    |
  * | front_ledge  | [0,    0,   10]  | [280,   2,   3]  | shelf_body top    |
- * | drop_wall_a  | [0,  160,  -50]  | [280,   5,  50]  | shelf_body bottom |
+ * | drop_wall_a  | [0,  160,  -25]  | [280,   5,  25]  | shelf_body bottom |
  * | drop_wall_b  | [0,  122,  -10]  | [280,  22,  10]  | shelf_body bottom |
  */
 
@@ -51,7 +51,7 @@ front_ledge_round_mm  = 0.75;
 // "65mm from the back edge": back face of wall A is 65mm in from the shelf's back edge.
 drop_a_offset_from_back_mm = 65;
 drop_a_thickness_mm = 5;   // Y dimension
-rear_wall_height_mm = is_undef(rear_wall_height_override) ? 50 : rear_wall_height_override;
+rear_wall_height_mm = is_undef(rear_wall_height_override) ? 25 : rear_wall_height_override;
 drop_a_round_mm     = 1;   // Edge fillet
 
 // --- front border (the front lip / bar feature the shelf catches on) ---
@@ -240,7 +240,7 @@ module drop_wall(y_front, y_back, drop, r) {
  * drop_wall_a (rear drop wall)
  *
  * Position:   [0, drop_a_front_y, -rear_wall_height_mm]
- * Bounding:   [0, 160, -50] to [280, 165, 0]
+ * Bounding:   [0, 160, -25] to [280, 165, 0]
  */
 module drop_wall_a() {
     drop_wall(drop_a_front_y, drop_a_back_y, rear_wall_height_mm, drop_a_round_mm);
