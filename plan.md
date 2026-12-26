@@ -7,6 +7,7 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "the shelf, adjust it so it is 3mm higher and has a 3mm indentation around the top with a 3mm wall around and round all edges 1mm, open in bambu labs studio, print using black pla tough+, with supports, double the support interface distance"
 2026-12-26: "chamfer and round the edges of the lip"
 2026-12-26: "lip needs to go all the way across"
 2026-12-26: "Keep Generic PLA as requested. I’ll load it before printing."
@@ -166,3 +167,22 @@ depends on: full-width-lip
 - [x] grip-slice — Open C:/dev/3d-shelves/build/drawers/Nine-Drawers-Rounded-Lip-H3C.3mf instead of the prior drawer projects. No print sent.
 - node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed the corner, rolled edge, bevel and watertight checks. The cabinet and organizer checks passed too.
 - Bambu Studio --slice 0 --export-3mf Nine-Drawers-Rounded-Lip-H3C.3mf returned 0. Verified all nine meshes, three plates of three and interface separation 47.44 - 0.56 - 46.56 = 0.32 mm at the overhang on every plate. Generic PLA tool 6, 558.38 g and 10h51m03s per plate.
+
+## recessed-top — Add a rounded 3 mm tray to the nine-drawer shelf
+depends on: drawer-cabinet
+### tray-fit — Keep drawers and mounting dimensions unchanged
+- [x] tray-geometry — From C:/dev/3d-shelves run node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer-cabinet.stl to check rim, recess, rail and bays.
+- [x] tray-print — Slice a separate H2D project and check material and support separation in the exported toolpaths. Keep original projects and active Studio sessions.
+- [~] tray-release — Publish the focused change and monitor the main workflow.
+- Watch each CLI exit with a four-minute limit. Correct errors before up to two retries. Keep global preferences intact while Studio is open.
+
+## Verified facts — recessed-top
+- On 2026-12-26 the saved C:/dev/3d-shelves/build/drawers/Rail-Cabinet-H2D.3mf had 0.50 mm vertical gaps, 0.35 mm XY spacing and a 0.40 mm layer height. Both installed H2D nozzles are 0.8 mm. The left is standard and the right high flow. Big Bertha was online with last job FAILED. No print sent. Unsaved Studio windows precluded changing the saved printer selection.
+
+## Execution log — recessed-top
+- In C:/dev/3d-shelves, "C:/Program Files/OpenSCAD/openscad.com" --export-format binstl -o build/stl/77-inch-industrial-shelves-drawer-cabinet.stl 77-inch-industrial-shelves-drawer-cabinet.scad passed, one solid, bounds Z -25 to 190.9. Front and rear renders succeeded.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer-cabinet.stl passed.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-280mm-deep-organizer.stl passed.
+- Replaced the model in a separate native project, with the cabinet back on the bed. Tree supports rounded the requested gap down to 0.8. Normal automatic supports gave 1 mm. Bambu Studio --slice 0 --export-3mf Rail-Cabinet-Recessed-Top-H2D.3mf returned 0. Measured top gaps 65.6 - 0.4 - 64.2 and 86.4 - 0.4 - 85.0. Bottom gaps 71.4 - 0.4 - 70 and 109.4 - 0.4 - 108. Unchanged XY 0.35.
+- Verified one black GFA10 on left nozzle for model and support. Estimate 2355.65 g, 28h23m20s. Confirmed project title from PID 44064. Saved C:/dev/3d-shelves/build/drawers/Rail-Cabinet-Recessed-Top-H2D.3mf.

@@ -93,8 +93,18 @@ function firstHit(origin,dir) {
 if (path.endsWith('-drawer-cabinet.stl') || path.endsWith('-drawer.stl')) {
  const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.01,actual+' expected '+expected);
  if (path.endsWith('-drawer-cabinet.stl')) {
-  [280,230,187.9].forEach((value,i)=>near(hi[i],value));
+  [280,230,190.9].forEach((value,i)=>near(hi[i],value));
   near(lo[2],-25);
+  near(firstHit([140,115,200],[0,0,-1]),12.1);
+  for(const axis of [0,1])for(const sign of [-1,1]){
+   const dir=[0,0,0], center=[140,115,189.4];
+   dir[axis]=sign;
+   near(firstHit(center,dir),center[axis]-3);
+   center[axis]+=sign*(center[axis]-1.5);
+   near(firstHit(center,[0,0,1]),1.5);
+  }
+  // Both shoulders of the rim follow a 1 mm quarter circle.
+  for(const x of [0.5,2.5])near(firstHit([x,115,200],[0,0,-1]),10.1-Math.sqrt(0.75));
   near(firstHit([75,150,-5],[0,1,0]),10);
   near(firstHit([75,150,-5],[0,-1,0]),6);
   for(let col=0;col<3;col++)for(let row=0;row<3;row++){

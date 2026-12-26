@@ -243,7 +243,7 @@ Printer fit, supports and load capacity need review for this taller design; the 
 
 ## Nine-drawer rail cabinet
 
-Print one cabinet and nine matching drawers. The cabinet rests on its back during printing. Support the rail mount and drawer pulls. The bare shelf instructions do not apply.
+The 215.9 mm tall cabinet has a 3 mm recessed top with a 3 mm rim and 1 mm edge radii. Print one cabinet and nine matching drawers. The cabinet rests on its back during printing. Support the rail mount and drawer pulls. The bare shelf instructions do not apply.
 
 ### Rail cabinet
 
