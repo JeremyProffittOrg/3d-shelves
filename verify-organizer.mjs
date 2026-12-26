@@ -107,10 +107,10 @@ if (path.endsWith('-drawer-cabinet.stl') || path.endsWith('-drawer.stl')) {
   }
  } else {
   [257/3,225,53.3].forEach((value,i)=>near(hi[i],value));
-  near(lo[1],-18);
+  near(lo[1],-19.05);
   near(firstHit([40,100,53.3],[0,0,-1]),50.8);
-  for(const sign of [-1,1])near(firstHit([257/6,-12,49],[sign,0,0]),19.05/2);
-  near(firstHit([257/6,-9,60],[0,0,-1]),7.7);
+  for(const sign of [-1,1])near(firstHit([257/6,-12,49],[sign,0,0]),257/6);
+  near(firstHit([257/6,-9.525,60],[0,0,-1]),7.7);
  }
  console.log(JSON.stringify({path,watertight:true,components:1,bounds:[lo,hi]}));
  process.exit(0);

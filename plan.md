@@ -7,6 +7,7 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "lip needs to go all the way across"
 2026-12-26: "Keep Generic PLA as requested. I’ll load it before printing."
 2026-12-26: "in eddition, create the drawers with a a lip on the top front 3/4 inch wide with a slight down curve to use as a handle to open the drawer, you'll need to print with supports for that.  open in bambu studio using my h3c and the largest nozell possible, generic pla, highest layer height, increased gap between the print and support by sixty percent"
 2026-12-26: "okay, now create a new version that on top instead of the compartments, create a series of drawers, 2 inches deep, 3 scross the front, and as deep as the curren print minus a 5mm back wall, and lave 5mm between drawrs horiontally anv ertically, print 3 rows.  show met he new print in bambu studio, configure bambu studio ot print on the h2d, with petg as interface beween the supports and the print, and increwase the gap between the print and support by 100 percent."
@@ -130,8 +131,8 @@ depends on: shallow-front-bins
 depends on: rear-wall
 ### drawer-fit — Verify one rail cabinet and nine matching drawers
 - [x] drawer-mesh — Use C:/dev/3d-shelves/77-inch-industrial-shelves-drawer-cabinet.scad and 77-inch-industrial-shelves-drawer.scad. Check both with node verify-organizer.mjs build/stl/<name>.stl.
-- [x] drawer-plates — Slice the cabinet on H2D and nine supported drawers on H3C with 19.05 mm pulls, 0.8 mm nozzle, maximum layers and 60% greater support gap. For H2D verify PETG interface, PLA body and support, and doubled vertical gaps. Open without printing. Preserve other Studio windows.
-- [~] drawer-release — Push only the drawer designs, docs, checks and plan. Monitor build-release.yml through completion.
+- [x] drawer-plates — Slice the cabinet on H2D and nine supported drawers on H3C with full-width pulls, 0.8 mm nozzle, maximum layers and 60% greater support gap. For H2D verify PETG interface, PLA body and support, and doubled vertical gaps. Open without printing. Preserve other Studio windows.
+- [x] drawer-release — Push only the drawer designs, docs, checks and plan. Monitor build-release.yml through completion.
 
 ## Verified facts — drawer-cabinet
 - The prior H2D 25 mm project has 0.20 mm top and bottom distances and 0.35 mm XY spacing. Big Bertha has two 0.8 mm nozzles. PETG B3/B4 report 0% remaining.
@@ -147,3 +148,11 @@ depends on: rear-wall
 - Rail-Cabinet-H2D.3mf, PID 46480, title verified. GFA10 standard left 2172.04 g, GFG99 high flow right 11.60 g interface only. 25h47m09s. Top separations 65.36 - 0.56 - 64.40 and 86.64 - 0.56 - 85.68, bottom 70.80 - 0.56 - 69.84, all 0.40 mm. Traditional time lapse unavailable.
 - Nine-Drawers-H3C.3mf, PID 26284, title verified. Three plates of three, each 9h13m14s and 477.17 g GFL99. Black preview, tool slot 6. Each handle tip separation sampled at 46.88 - 0.56 - 46.00 = 0.32 mm. Supports start at the bed. Both settings 0.32 mm. Both projects retained 0.35 mm XY.
 - Studio preference already pointed to 9-Baller. Unsaved projects precluded switching global device. Target Big Bertha explicitly for cabinet. Neither job sent.
+
+- Release run 51935343959 for 7c3005c completed successfully.
+### full-width-lip — Extend the pull across every drawer
+depends on: drawer-fit
+- [x] pull-span — Use the full 85.667 mm width and interpret ¾ inch as the projection. Retain 4 mm downturn. The cabinet is unchanged.
+- [x] full-width-project — Use C:/dev/3d-shelves/build/drawers/Nine-Drawers-Full-Width-H3C.3mf instead of earlier drawer projects. Studio CLI PID 20180.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed the edge-to-edge, reach, curve and floor checks. Both previous mesh tests also passed.
+- Studio --slice 0 --export-3mf returned 0. All nine front edges span 85.667 mm in the exported geometry. All three plates measured 46.88 - 0.56 - 46.00 = 0.32 mm at the pull. Each uses 570.77 g Generic PLA and takes 11h06m41s.

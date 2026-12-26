@@ -12,8 +12,7 @@ side_clearance_mm = 0.5;
 top_clearance_mm = 1;
 drawer_wall_mm = 2.5;
 inside_height_mm = 50.8;
-handle_width_mm = 19.05;
-handle_reach_mm = 18;
+handle_reach_mm = 19.05;
 handle_drop_mm = 4;
 handle_thickness_mm = 3.2;
 handle_steps = 24;
@@ -25,15 +24,15 @@ opening_height_mm = drawer_height_mm + top_clearance_mm;
 case_height_mm = rows*(opening_height_mm + divider_mm);
 epsilon_mm = 0.1;
 
-// Centered pull at the front rim. Local X projects forward, local Y points down.
+// Full-width pull at the front rim. Local X projects forward, local Y points down.
 module handle() {
     top = [for (i=[0:handle_steps]) let(t=i/handle_steps)
         [t*handle_reach_mm,handle_drop_mm*t*t]];
     underside = [for (i=[handle_steps:-1:0]) let(t=i/handle_steps)
         [t*handle_reach_mm,handle_drop_mm*t*t+handle_thickness_mm]];
-    translate([(drawer_width_mm-handle_width_mm)/2,0,drawer_height_mm])
+    translate([0,0,drawer_height_mm])
         multmatrix([[0,0,1,0],[-1,0,0,0],[0,-1,0,0],[0,0,0,1]])
-            linear_extrude(height=handle_width_mm)
+            linear_extrude(height=drawer_width_mm)
                 polygon(concat(top,underside));
 }
 
