@@ -7,6 +7,8 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "okay, look at the dgx cases repo on this computer to get the dimentiosn and rear cut outs for the dgx's and the power bricks, then create 10 different cases on top of the shelf unit to hold 2 dgx's on top of each otehr, power brick to the side with a row of fans along the back, with clearance for the cables 2 inches beyond the end of the dgx free, give me 10 different designs and open them in bambu studio."
+2026-12-26: "and do the same for 3x m93 mini computers as noted in c:\dev\fleet, the ones used for right- and left- board"
 2026-12-26: "the shelf, adjust it so it is 3mm higher and has a 3mm indentation around the top with a 3mm wall around and round all edges 1mm, open in bambu labs studio, print using black pla tough+, with supports, double the support interface distance"
 2026-12-26: "chamfer and round the edges of the lip"
 2026-12-26: "lip needs to go all the way across"
@@ -186,3 +188,21 @@ depends on: drawer-cabinet
 - node verify-organizer.mjs build/stl/77-inch-industrial-shelves-280mm-deep-organizer.stl passed.
 - Replaced the model in a separate native project, with the cabinet back on the bed. Tree supports rounded the requested gap down to 0.8. Normal automatic supports gave 1 mm. Bambu Studio --slice 0 --export-3mf Rail-Cabinet-Recessed-Top-H2D.3mf returned 0. Measured top gaps 65.6 - 0.4 - 64.2 and 86.4 - 0.4 - 85.0. Bottom gaps 71.4 - 0.4 - 70 and 109.4 - 0.4 - 108. Unchanged XY 0.35.
 - Verified one black GFA10 on left nozzle for model and support. Estimate 2355.65 g, 28h23m20s. Confirmed project title from PID 44064. Saved C:/dev/3d-shelves/build/drawers/Rail-Cabinet-Recessed-Top-H2D.3mf.
+
+## compute-cases — Removable shelf-top cases for two computer families
+depends on: recessed-top
+### equipment-fit — Preserve the drawer cabinet and its 274 × 224 recess
+- [x] compute-geometry — In C:/dev/3d-shelves export 77-inch-industrial-shelves-compute.scad with variant 0..9 and tiny true/false. Check every STL with node verify-organizer.mjs build/compute/<family>-<design>.stl.
+- [x] compute-slice — H2D black Tough+ project per family, ten alternatives each. Verify every plate and open both by CLI without printing.
+- [~] compute-release — Preserve unrelated work and monitor the main workflow to completion.
+## Verified facts — compute-cases
+- C:/dev/10-inch-unibody-rack/acer-dgx-enclosure-v14.md and acer_four_bay_geometry.py specify GN100 150 × 150 × 50.5, candidate adapter 72 × 162 × 23, 40 mm fans on 32 pitch, 35 mm airflow and 3.4 screw bores.
+- C:/dev/fleet hosts Right-Board and Left-Board both returned ThinkCentre M83 10E8S00H00 via Win32_ComputerSystemProduct. M93 and M83 Tiny chassis share a bare envelope. Adapter actual dimensions unverified.
+- C:/dev/3d-shelves/build/drawers/Rail-Cabinet-Recessed-Top-H2D.3mf supplies the matching 0.8 mm standard/high-flow H2D profile.
+- Watch render and slice processes by PID and exit code, timeout 600 s, two corrected retries for each failed command. Rerun only affected models. No global preset changes or physical printing.
+
+## Execution log — compute-cases
+- 2026-12-26 in C:/dev/3d-shelves. Local live model-only fleet checks returned M83 Tiny for both target boards. The 9 mm Lenovo inset leaves 7.8 mm between device and adapter. GN100 inset is 10 mm. Test rays check headroom at solid crossbars clear of vents.
+- "C:/Program Files/OpenSCAD/openscad.com" -D tiny=false -D variant=0 --export-format binstl -o build/compute/DGX-Portal.stl 77-inch-industrial-shelves-compute.scad repeated for both values of tiny and variants 0 through 9 in the documented order. All twenty binary exports, forty PNG renders and node verify-organizer.mjs build/compute/<family>-<design>.stl checks passed. The three earlier shelf meshes passed the existing verifier.
+- H2D profiles retained 0.4 mm model layers with standard left and high flow right 0.8 mm nozzles. Standard left used alone. 1 mm support separation at sampled interfaces (bottom 6.6 - 0.4 - 5.2, tops 2.4 - 0.4 - 1 or 26.4 - 0.4 - 25). Both Studio --slice 0 --export-3mf jobs, PIDs 14312 and 19160, exited 0. Ten single-object plates each, zero placement or slice warnings, CRCs passed. Each plate uses black GFA10 with supports.
+- C:/dev/3d-shelves/build/compute contains both 3MFs, all STLs, front and rear views and Compare-Cases.html. Confirmed project titles via Get-Process on PIDs 19128, 13568. Unsaved Studio projects were open. Saved selection differs from Big Bertha, so selection remained unchanged. No print sent.

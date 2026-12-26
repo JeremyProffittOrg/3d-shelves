@@ -260,3 +260,11 @@ The 215.9 mm tall cabinet has a 3 mm recessed top with a 3 mm rim and 1 mm edge 
 | ![Front](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer_front.png) | ![Rear](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer_rear.png) |
 
 [Dimensions](77-inch-industrial-shelves-drawer.md) · [Source](77-inch-industrial-shelves-drawer.scad) · [STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer.stl)
+
+## Shelf-top computer cases
+
+[Twenty configurations and fit checks](77-inch-industrial-shelves-compute.md) · [Parametric model](77-inch-industrial-shelves-compute.scad) · [Default dual GN100 Portal STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute.stl)
+
+| Front | Rear |
+| --- | --- |
+| ![Dual GN100 Portal](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute_front.png) | ![External fan mounts](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute_rear.png) |

@@ -89,6 +89,47 @@ function firstHit(origin,dir) {
  }
  return nearest;
 }
+// Check each shelf-top case at the installed equipment and fan positions.
+const compute=path.match(/(DGX|Tiny)-([A-Za-z]+)\.stl$/);
+if(compute){
+ const tiny=compute[1]==='Tiny';
+ const style=['Portal','Crossbrace','Louver','Porthole','Chevron','TwinArch','Honeycomb','Fin','Orbit','Diagonal'].indexOf(compute[2]);
+ assert.ok(style>=0);
+ const tiers=tiny?3:2, pitch=tiny?59.5:75.5, height=9+tiers*pitch, rear=tiny?241:217;
+ const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.03,actual+' expected '+expected);
+ const at=x=>style%2?270-x:x;
+ [270,rear+5,height].forEach((extent,i)=>{near(lo[i],0);near(hi[i],extent)});
+ // Below the 3 mm high rim the entire footprint must be 270 x 220.
+ near(firstHit([135,221,2],[0,-1,0]),1);
+ const fans=[5,4,6,5,4,5,6,4,5,6][style];
+ const bank=[0,1,0,2,1,0,2,0,1,0][style];
+ const z=bank===0?height-28:bank===2?32:9+Math.floor((tiers-1)/2)*pitch+(pitch-5)/2;
+ for(let i=0;i<fans;i++){
+  const x=135+(i-(fans-1)/2)*44;
+  for(const [dx,dz,r] of [[0,0,17.5],[-16,-16,1.7],[-16,16,1.7],[16,-16,1.7],[16,16,1.7]]){
+   near(firstHit([x+dx,rear+2,z+dz],[1,0,0]),r);
+   assert.ok(firstHit([x+dx,rear+6,z+dz],[0,-1,0])>6);
+  }
+ }
+ for(let i=0;i<tiers;i++){
+  const seat=9+i*pitch;
+  for(const [x,width,depth,h] of [[tiny?9.6:10.6,tiny?179:150,tiny?182:150,tiny?34.5:50.5],[(tiny?260.4:259.4)-(tiny?64:72),tiny?64:72,162,tiny?40:23]]){
+   const cx=at(x+width/2);
+   near(firstHit([cx,75,seat+2],[0,0,-1]),2);
+   // The front crossbar is solid even when a roof vent lies above the device.
+   near(firstHit([cx,8,seat+2],[0,0,1]),pitch-7);
+   for(const sign of [-1,1]){
+    near(firstHit([cx,75,seat+4],[sign,0,0]),width/2+0.6);
+    near(firstHit([cx,4+depth+1,seat+4],[sign,0,0]),width/2-5);
+   }
+   for(const u of [-0.4,0,0.4])for(const v of [4,h-2])
+    assert.ok(firstHit([at(x+width*(0.5+u)),4,seat+v],[0,1,0])>=depth+50.8);
+   near(firstHit([cx,4+depth+20,seat-2],[1,0,0]),width*0.4);
+  }
+ }
+ console.log(JSON.stringify({path,tiers,fans,watertight:true,clearance:rear-4-(tiny?182:150)}));
+ process.exit(0);
+}
 // Reuse the connected-mesh and ray checks for the two drawer shelf parts.
 if (path.endsWith('-drawer-cabinet.stl') || path.endsWith('-drawer.stl')) {
  const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.01,actual+' expected '+expected);
