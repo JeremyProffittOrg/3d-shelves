@@ -263,6 +263,8 @@ The 215.9 mm tall cabinet has a 3 mm recessed top with a 3 mm rim and 1 mm edge 
 
 ## Shelf-top computer cases
 
+Each level carries three 40 mm computer fans, two 40 mm power supply fans and separate rounded cable exits for the computer and adapter.
+
 [Twenty configurations and fit checks](77-inch-industrial-shelves-compute.md) · [Parametric model](77-inch-industrial-shelves-compute.scad) · [Default dual GN100 Portal STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute.stl)
 
 | Front | Rear |

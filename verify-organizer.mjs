@@ -95,24 +95,33 @@ if(compute){
  const tiny=compute[1]==='Tiny';
  const style=['Portal','Crossbrace','Louver','Porthole','Chevron','TwinArch','Honeycomb','Fin','Orbit','Diagonal'].indexOf(compute[2]);
  assert.ok(style>=0);
- const tiers=tiny?3:2, pitch=tiny?59.5:75.5, height=9+tiers*pitch, rear=tiny?241:217;
+ const tiers=tiny?3:2, pitch=80, height=9+tiers*pitch, rear=tiny?241:217;
  const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.03,actual+' expected '+expected);
  const at=x=>style%2?270-x:x;
  [270,rear+5,height].forEach((extent,i)=>{near(lo[i],0);near(hi[i],extent)});
  // Below the 3 mm high rim the entire footprint must be 270 x 220.
  near(firstHit([135,221,2],[0,-1,0]),1);
- const fans=[5,4,6,5,4,5,6,4,5,6][style];
- const bank=[0,1,0,2,1,0,2,0,1,0][style];
- const z=bank===0?height-28:bank===2?32:9+Math.floor((tiers-1)/2)*pitch+(pitch-5)/2;
- for(let i=0;i<fans;i++){
-  const x=135+(i-(fans-1)/2)*44;
-  for(const [dx,dz,r] of [[0,0,17.5],[-16,-16,1.7],[-16,16,1.7],[16,-16,1.7],[16,16,1.7]]){
-   near(firstHit([x+dx,rear+2,z+dz],[1,0,0]),r);
-   assert.ok(firstHit([x+dx,rear+6,z+dz],[0,-1,0])>6);
-  }
- }
+ const fans=5*tiers;
  for(let i=0;i<tiers;i++){
   const seat=9+i*pitch;
+  const z=seat+52;
+  for(const center of [34,84,134,193,239]){
+   const x=at(center);
+   for(const [dx,dz,r] of [[0,0,17.5],[-16,-16,1.7],[-16,16,1.7],[16,-16,1.7],[16,16,1.7]]){
+    near(firstHit([x+dx,rear+2,z+dz],[1,0,0]),r);
+    assert.ok(firstHit([x+dx,rear+6,z+dz],[0,-1,0])>6);
+   }
+  }
+  for(const [center,width] of [[84,116],[216,62]]){
+   const x=at(center);
+   for(const sign of [-1,1]){
+    near(firstHit([x,rear+2,seat+16],[sign,0,0]),width/2);
+    near(firstHit([x,rear+2,seat+16],[0,0,sign]),13);
+   }
+   // Route a connector straight through the plate and across the cable space.
+   for(const dx of [-15,0,15])for(const dz of [-8,8])
+    assert.ok(firstHit([x+dx,rear+6,seat+16+dz],[0,-1,0])>=56.8);
+  }
   for(const [x,width,depth,h] of [[tiny?9.6:10.6,tiny?179:150,tiny?182:150,tiny?34.5:50.5],[(tiny?260.4:259.4)-(tiny?64:72),tiny?64:72,162,tiny?40:23]]){
    const cx=at(x+width/2);
    near(firstHit([cx,75,seat+2],[0,0,-1]),2);

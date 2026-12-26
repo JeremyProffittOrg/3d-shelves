@@ -17,23 +17,30 @@ stop=10;
 front=4;
 wall=6;
 inset=tiny?9:10;
-air=20;
-pitch=device.z+air+deck;
+bay_height=75;
+pitch=bay_height+deck;
 height=foot+deck+tiers*pitch;
 fan_plane=tiny?241:217;
 plate=5;
 depth=fan_plane+plate;
-fan_count=[5,4,6,5,4,5,6,4,5,6][variant];
-fan_z=[0,1,0,2,1,0,2,0,1,0][variant];
-bank=fan_z==0?height-deck-23:fan_z==1?foot+deck+floor((tiers-1)/2)*pitch+(pitch-deck)/2:foot+deck+23;
-fan_pitch=44;
+// Three computer fans, then two adapter fans. Mirror with the cradles.
+fan_x=[34,84,134,193,239];
+fan_z=52;
+frame=40;
+cable_z=16;
+cable_height=26;
+cable_ports=[[84,116],[216,62]]; // center X and clear width
+cable_radius=4;
 fan_bore=35;
 screw_pitch=32;
 screw_bore=3.4;
 left=variant%2==1;
 pc=inset+fit;
 ps=width-inset-fit-brick.x;
-assert(fan_plane-front-device.y>=50.8);
+assert(fan_plane-front-max(device.y,brick.y)>=50.8);
+assert(fan_z-frame/2 >= cable_z+cable_height/2+3);
+assert(fan_z+frame/2 <= bay_height-3);
+for (i=[1:len(fan_x)-1]) assert(fan_x[i]-fan_x[i-1]>=frame+6);
 assert(ps-pc-device.x>2*(fit+guide));
 assert(width<274 && foot_depth<224 && foot>3);
 
@@ -117,36 +124,39 @@ module level(i) {
     }
 }
 
-// Fans attach outside the rear face. Cut all holes through the joined
-// structure, including any deck which lines up with the row.
-module fan_holes() {
-    for(i=[0:fan_count-1])
-        translate([width/2+(i-(fan_count-1)/2)*fan_pitch,depth+1,bank])
-            rotate([90,0,0]) {
-                cylinder(d=fan_bore,h=plate+2,$fn=48);
-                for(x=[-1,1],y=[-1,1])
-                    translate([x*screw_pitch/2,y*screw_pitch/2,0])
-                        cylinder(d=screw_bore,h=plate+2,$fn=16);
+// External fans occupy Z 32..72 above each seat. Rounded cable ports
+// occupy Z 3..29, with a solid 3 mm separation below the fan frames.
+module rear_panel() {
+    translate([0,depth,foot]) rotate([90,0,0])
+        linear_extrude(height=plate) difference() {
+            square([width,height-foot]);
+            for (tier=[0:tiers-1]) translate([0,deck+tier*pitch]) {
+                for (x=fan_x) translate([x,fan_z]) {
+                    circle(d=fan_bore,$fn=48);
+                    for (dx=[-1,1], dz=[-1,1])
+                        translate([dx*screw_pitch/2,dz*screw_pitch/2])
+                            circle(d=screw_bore,$fn=16);
+                }
+                for (port=cable_ports) translate([port.x,cable_z])
+                    offset(r=cable_radius,$fn=32)
+                        square([port.y-2*cable_radius,cable_height-2*cable_radius],center=true);
             }
+        }
 }
 
-// Full-width rear beam, open cable exits, ventilated roof and side skins.
 module enclosure() {
-    difference() {
-        union() {
-            cube([width,foot_depth,foot]);
-            for(i=[0:tiers-1]) level(i);
-            side(0);
-            side(width-wall);
-            translate([0,fan_plane,bank-22]) cube([width,plate,44]);
-            translate([0,0,height-deck]) linear_extrude(height=deck)
-                difference() {
-                    square([width,depth]);
-                    for(x=[width/4,3*width/4])
-                        translate([x,0]) rotate(90) translate([0,-50]) vents(100);
-                }
-        }
-        fan_holes();
+    union() {
+        cube([width,foot_depth,foot]);
+        for(i=[0:tiers-1]) level(i);
+        side(0);
+        side(width-wall);
+        rear_panel();
+        translate([0,0,height-deck]) linear_extrude(height=deck)
+            difference() {
+                square([width,depth]);
+                for(x=[width/4,3*width/4])
+                    translate([x,0]) rotate(90) translate([0,-50]) vents(100);
+            }
     }
 }
 if(left) translate([width,0,0]) mirror([1,0,0]) enclosure();

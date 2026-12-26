@@ -7,6 +7,8 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "Each computer needs 3 40mm fans, each power supply, 2.  And there needs to be spacing and holes for cables"
+2026-12-26: "Redo and send new pdf"
 2026-12-26: "okay, look at the dgx cases repo on this computer to get the dimentiosn and rear cut outs for the dgx's and the power bricks, then create 10 different cases on top of the shelf unit to hold 2 dgx's on top of each otehr, power brick to the side with a row of fans along the back, with clearance for the cables 2 inches beyond the end of the dgx free, give me 10 different designs and open them in bambu studio."
 2026-12-26: "and do the same for 3x m93 mini computers as noted in c:\dev\fleet, the ones used for right- and left- board"
 2026-12-26: "the shelf, adjust it so it is 3mm higher and has a 3mm indentation around the top with a 3mm wall around and round all edges 1mm, open in bambu labs studio, print using black pla tough+, with supports, double the support interface distance"
@@ -206,3 +208,19 @@ depends on: recessed-top
 - "C:/Program Files/OpenSCAD/openscad.com" -D tiny=false -D variant=0 --export-format binstl -o build/compute/DGX-Portal.stl 77-inch-industrial-shelves-compute.scad repeated for both values of tiny and variants 0 through 9 in the documented order. All twenty binary exports, forty PNG renders and node verify-organizer.mjs build/compute/<family>-<design>.stl checks passed. The three earlier shelf meshes passed the existing verifier.
 - H2D profiles retained 0.4 mm model layers with standard left and high flow right 0.8 mm nozzles. Standard left used alone. 1 mm support separation at sampled interfaces (bottom 6.6 - 0.4 - 5.2, tops 2.4 - 0.4 - 1 or 26.4 - 0.4 - 25). Both Studio --slice 0 --export-3mf jobs, PIDs 14312 and 19160, exited 0. Ten single-object plates each, zero placement or slice warnings, CRCs passed. Each plate uses black GFA10 with supports.
 - C:/dev/3d-shelves/build/compute contains both 3MFs, all STLs, front and rear views and Compare-Cases.html. Confirmed project titles via Get-Process on PIDs 19128, 13568. Unsaved Studio projects were open. Saved selection differs from Big Bertha, so selection remained unchanged. No print sent.
+
+## tier-cooling — Five external 40 mm fans and two cable exits per level
+depends on: compute-cases
+### rear-panels — Update the compute insert only
+- [x] tier-fit — Test all twenty models with node verify-organizer.mjs build/compute/five-fans-per-level/<family>-<design>.stl from C:/dev/3d-shelves.
+- [x] tier-slices — Slice ten alternatives per family on Big Bertha using the existing H2D profile. Verify both archives and keep older projects.
+- [x] tier-catalogs — Render and verify four views per model. Email both revised PDFs to the operator. Do not print.
+- Watch each render and slice exit, cap each at 600 seconds and allow two corrected retries. Monitor the main release to completion.
+
+## Execution log — tier-cooling
+- 2026-12-26 in C:/dev/3d-shelves. OpenSCAD exported 20 binary STLs with tiny=false and true and variant=0..9 to C:/dev/3d-shelves/build/compute/five-fans-per-level/. All 20 node verify-organizer.mjs build/compute/five-fans-per-level/<family>-<design>.stl checks passed for the mesh, guides, 50.8 mm cable clearance, rear openings, fan bores and fastener pattern. Original drawer, cabinet and angled organizer tests passed.
+- Shelf footprint unchanged. Pitch increased to 80 mm. Each tier has 75 mm clear height, 3 mm separation from 26 mm cable ports to fan frames and 6 mm minimum between frames.
+- CLI initially rejected XML declared utf8. Exported with utf-8. Studio --slice 0 --export-3mf returned 0 for both projects, PIDs 38000 and 21636. Ten plates each, 0 warnings, all in bounds, black GFA10 supports and parts, 0.8 mm left nozzle, 0.40 mm layers and 1 mm interface gaps sampled on all 20 plates. Both archives passed CRC verification.
+- Both PDF catalogs in C:/dev/3d-shelves/build/compute/output/pdf have 11 pages, 10 index links and four views per case. Checked 80 rendered views against the revised designs and times against the sliced files.
+- Confirmed both Studio project titles with Get-Process -Id 30840,41744. Big Bertha reported online and matched the saved selection. No live Studio connection or physical fit verified. No print sent.
+- Operator mail accepted by SES. Both revised attachments matched their source files byte for byte. Delivery receipt retained in the task record.
