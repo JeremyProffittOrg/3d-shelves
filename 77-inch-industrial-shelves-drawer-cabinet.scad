@@ -16,6 +16,9 @@ handle_reach_mm = 19.05;
 handle_drop_mm = 4;
 handle_thickness_mm = 3.2;
 handle_steps = 24;
+corner_radius_mm = 4;
+nose_round_mm = 1.2;
+grip_chamfer_mm = 0.8;
 opening_mm = (width_mm - (columns+1)*divider_mm)/columns;
 drawer_width_mm = opening_mm - 2*side_clearance_mm;
 drawer_depth_mm = depth_mm - back_mm;
@@ -26,14 +29,31 @@ epsilon_mm = 0.1;
 
 // Full-width pull at the front rim. Local X projects forward, local Y points down.
 module handle() {
-    top = [for (i=[0:handle_steps]) let(t=i/handle_steps)
-        [t*handle_reach_mm,handle_drop_mm*t*t]];
-    underside = [for (i=[handle_steps:-1:0]) let(t=i/handle_steps)
-        [t*handle_reach_mm,handle_drop_mm*t*t+handle_thickness_mm]];
-    translate([0,0,drawer_height_mm])
-        multmatrix([[0,0,1,0],[-1,0,0,0],[0,-1,0,0],[0,0,0,1]])
-            linear_extrude(height=drawer_width_mm)
-                polygon(concat(top,underside));
+    reach = handle_reach_mm;
+    function drop(x) = handle_drop_mm*pow(x/reach,2);
+    top = [for (i=[0:handle_steps]) let(x=i*(reach-nose_round_mm)/handle_steps)
+        [x,drop(x)]];
+    // Blend the curved top into the vertical nose with a quadratic arc.
+    nose = [for (i=[1:12]) let(t=i/12, x=reach-nose_round_mm*pow(1-t,2))
+        [x,drop(x)+nose_round_mm*t*t]];
+    bevel_start = reach-grip_chamfer_mm;
+    bevel = [reach,drop(bevel_start)+handle_thickness_mm-grip_chamfer_mm];
+    underside = [for (i=[handle_steps:-1:0]) let(x=i*bevel_start/handle_steps)
+        [x,drop(x)+handle_thickness_mm]];
+    intersection() {
+        translate([0,0,drawer_height_mm])
+            multmatrix([[0,0,1,0],[-1,0,0,0],[0,-1,0,0],[0,0,0,1]])
+                linear_extrude(height=drawer_width_mm)
+                    polygon(concat(top,nose,[bevel],underside));
+        // Round only the two exposed corners. The root stays full width.
+        linear_extrude(height=drawer_height_mm+epsilon_mm)
+            hull() {
+                translate([0,-epsilon_mm]) square([drawer_width_mm,epsilon_mm]);
+                for (x=[corner_radius_mm,drawer_width_mm-corner_radius_mm])
+                    translate([x,corner_radius_mm-reach])
+                        circle(r=corner_radius_mm,$fn=64);
+            }
+    }
 }
 
 // Front-left at origin, flat bottom. Pull extends forward outside the cabinet.

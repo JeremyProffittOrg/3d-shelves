@@ -7,6 +7,7 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "chamfer and round the edges of the lip"
 2026-12-26: "lip needs to go all the way across"
 2026-12-26: "Keep Generic PLA as requested. I’ll load it before printing."
 2026-12-26: "in eddition, create the drawers with a a lip on the top front 3/4 inch wide with a slight down curve to use as a handle to open the drawer, you'll need to print with supports for that.  open in bambu studio using my h3c and the largest nozell possible, generic pla, highest layer height, increased gap between the print and support by sixty percent"
@@ -156,3 +157,12 @@ depends on: drawer-fit
 - [x] full-width-project — Use C:/dev/3d-shelves/build/drawers/Nine-Drawers-Full-Width-H3C.3mf instead of earlier drawer projects. Studio CLI PID 20180.
 - node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed the edge-to-edge, reach, curve and floor checks. Both previous mesh tests also passed.
 - Studio --slice 0 --export-3mf returned 0. All nine front edges span 85.667 mm in the exported geometry. All three plates measured 46.88 - 0.56 - 46.00 = 0.32 mm at the pull. Each uses 570.77 g Generic PLA and takes 11h06m41s.
+
+- Full-width release 51935782921 for 3b50cb6 succeeded.
+
+### rounded-lip — Soften the exposed pull edges
+depends on: full-width-lip
+- [x] grip-profile — Use 4 mm front corner radii, a 1.2 mm upper roll and a 0.8 mm lower chamfer. Keep the existing projection and full width.
+- [x] grip-slice — Open C:/dev/3d-shelves/build/drawers/Nine-Drawers-Rounded-Lip-H3C.3mf instead of the prior drawer projects. No print sent.
+- node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed the corner, rolled edge, bevel and watertight checks. The cabinet and organizer checks passed too.
+- Bambu Studio --slice 0 --export-3mf Nine-Drawers-Rounded-Lip-H3C.3mf returned 0. Verified all nine meshes, three plates of three and interface separation 47.44 - 0.56 - 46.56 = 0.32 mm at the overhang on every plate. Generic PLA tool 6, 558.38 g and 10h51m03s per plate.

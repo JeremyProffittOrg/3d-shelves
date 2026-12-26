@@ -111,6 +111,10 @@ if (path.endsWith('-drawer-cabinet.stl') || path.endsWith('-drawer.stl')) {
   near(firstHit([40,100,53.3],[0,0,-1]),50.8);
   for(const sign of [-1,1])near(firstHit([257/6,-12,49],[sign,0,0]),257/6);
   near(firstHit([257/6,-9.525,60],[0,0,-1]),7.7);
+  // Radius 4 at the two front corners, rolled nose and lower 45 degree bevel.
+  for(const sign of [-1,1])near(firstHit([257/6,-18.25,47.8],[sign,0,0]),257/6-1.6);
+  near(firstHit([257/6,-19.04,40],[0,0,1]),7.219);
+  assert.ok(firstHit([257/6,-19.04,60],[0,0,-1])>11.6);
  }
  console.log(JSON.stringify({path,watertight:true,components:1,bounds:[lo,hi]}));
  process.exit(0);
