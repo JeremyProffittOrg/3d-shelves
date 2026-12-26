@@ -240,3 +240,23 @@ See [CLAUDE.md](CLAUDE.md) for project conventions (coordinate system, naming, m
 [Design details](77-inch-industrial-shelves-280mm-deep-organizer.md) · [OpenSCAD source](77-inch-industrial-shelves-280mm-deep-organizer.scad) · [STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-280mm-deep-organizer.stl)
 
 Printer fit, supports and load capacity need review for this taller design; the bare-shelf print recommendations above do not apply automatically.
+
+## Nine-drawer rail cabinet
+
+Print one cabinet and nine matching drawers. The cabinet rests on its back during printing. Support the rail mount and drawer pulls. The bare shelf instructions do not apply.
+
+### Rail cabinet
+
+| Front | Rear |
+| --- | --- |
+| ![Front](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer-cabinet_front.png) | ![Rear](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer-cabinet_rear.png) |
+
+[Dimensions](77-inch-industrial-shelves-drawer-cabinet.md) · [Source](77-inch-industrial-shelves-drawer-cabinet.scad) · [STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer-cabinet.stl)
+
+### Curved pull drawer
+
+| Front | Rear |
+| --- | --- |
+| ![Front](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer_front.png) | ![Rear](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer_rear.png) |
+
+[Dimensions](77-inch-industrial-shelves-drawer.md) · [Source](77-inch-industrial-shelves-drawer.scad) · [STL](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-drawer.stl)

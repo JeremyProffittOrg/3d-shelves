@@ -7,6 +7,9 @@ Create a 280 x 230 mm industrial rail shelf with 20 pen bores (4 across x 5 high
 No physical printing, printer communication, firmware changes, or changes to other shelf designs. Only organizer width and its project setup change.
 
 ## Locked decisions (user-confirmed; do not revisit)
+2026-12-26: "Keep Generic PLA as requested. I’ll load it before printing."
+2026-12-26: "in eddition, create the drawers with a a lip on the top front 3/4 inch wide with a slight down curve to use as a handle to open the drawer, you'll need to print with supports for that.  open in bambu studio using my h3c and the largest nozell possible, generic pla, highest layer height, increased gap between the print and support by sixty percent"
+2026-12-26: "okay, now create a new version that on top instead of the compartments, create a series of drawers, 2 inches deep, 3 scross the front, and as deep as the curren print minus a 5mm back wall, and lave 5mm between drawrs horiontally anv ertically, print 3 rows.  show met he new print in bambu studio, configure bambu studio ot print on the h2d, with petg as interface beween the supports and the print, and increwase the gap between the print and support by 100 percent."
 2026-12-24: "make it 25mm and reopen it as a single print, all black pla with supports"
 2026-11-23 request: "so take the 300mm long 200mm deep, and let's add a stack on top of it with pen holder and orginizers at a 45 degree opening, let's do 4 rows of pen holes, 1/2 inch each with 1/2 beween and 4 inches deep, 5 tall, and multiple orginizer square cut outs 2 inches squared 4 inches deep, 1/4 inches appart for the rest of the space and height. open in bambu labs"
 2026-11-23 clarification response: "yes".
@@ -122,3 +125,25 @@ depends on: shallow-front-bins
 - node verify-organizer.mjs build/stl/77-inch-industrial-shelves-280mm-deep-organizer.stl passed 207 measurement rays. One watertight component, Z -25 to 207.8847.
 - Reused Metadata/project_settings.config from build/organizer/support-comparison/Shelf-PLA-Supports.3mf on the new centered mesh. Bambu Studio --slice 0 --export-3mf Shelf-25mm-Black-PLA.3mf returned 0. Total 30h 18m 28s and 2546.05 g GFA10 for part and supports.
 - node verify-organizer.mjs build/organizer/h2d-25mm/Shelf-25mm-Black-PLA.3mf passed. Plate bounds 35..315, 45..275, 0..232.884736. Opened by CLI, PID 46740.
+
+## drawer-cabinet — Keep the existing organizer and add a nine-drawer version
+depends on: rear-wall
+### drawer-fit — Verify one rail cabinet and nine matching drawers
+- [x] drawer-mesh — Use C:/dev/3d-shelves/77-inch-industrial-shelves-drawer-cabinet.scad and 77-inch-industrial-shelves-drawer.scad. Check both with node verify-organizer.mjs build/stl/<name>.stl.
+- [x] drawer-plates — Slice the cabinet on H2D and nine supported drawers on H3C with 19.05 mm pulls, 0.8 mm nozzle, maximum layers and 60% greater support gap. For H2D verify PETG interface, PLA body and support, and doubled vertical gaps. Open without printing. Preserve other Studio windows.
+- [~] drawer-release — Push only the drawer designs, docs, checks and plan. Monitor build-release.yml through completion.
+
+## Verified facts — drawer-cabinet
+- The prior H2D 25 mm project has 0.20 mm top and bottom distances and 0.35 mm XY spacing. Big Bertha has two 0.8 mm nozzles. PETG B3/B4 report 0% remaining.
+- Assumptions: 50.8 mm usable height, 225 mm outside depth, 5 mm dividers plus sliding clearance. Keep the rail mount. No physical print.
+- Watch OpenSCAD and Studio exits, errors and 300 second limit. Correct deterministic errors before retrying, up to three attempts per export. Monitor release failures under the existing job policy.
+
+## Execution log — drawer-cabinet
+2026-12-26 in C:/dev/3d-shelves
+- "C:/Program Files/OpenSCAD/openscad.com" --export-format binstl -o build/stl/77-inch-industrial-shelves-drawer-cabinet.stl 77-inch-industrial-shelves-drawer-cabinet.scad and node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer-cabinet.stl passed.
+- "C:/Program Files/OpenSCAD/openscad.com" --export-format binstl -o build/stl/77-inch-industrial-shelves-drawer.stl 77-inch-industrial-shelves-drawer.scad and node verify-organizer.mjs build/stl/77-inch-industrial-shelves-drawer.stl passed.
+- Both parts were watertight with a single connected component. The existing organizer verification also passed.
+- Bambu Studio CLI --slice 0 --export-3mf returned 0 on both native projects. Saved under C:/dev/3d-shelves/build/drawers. No global presets changed. Native 3MF archives passed integrity checks.
+- Rail-Cabinet-H2D.3mf, PID 46480, title verified. GFA10 standard left 2172.04 g, GFG99 high flow right 11.60 g interface only. 25h47m09s. Top separations 65.36 - 0.56 - 64.40 and 86.64 - 0.56 - 85.68, bottom 70.80 - 0.56 - 69.84, all 0.40 mm. Traditional time lapse unavailable.
+- Nine-Drawers-H3C.3mf, PID 26284, title verified. Three plates of three, each 9h13m14s and 477.17 g GFL99. Black preview, tool slot 6. Each handle tip separation sampled at 46.88 - 0.56 - 46.00 = 0.32 mm. Supports start at the bed. Both settings 0.32 mm. Both projects retained 0.35 mm XY.
+- Studio preference already pointed to 9-Baller. Unsaved projects precluded switching global device. Target Big Bertha explicitly for cabinet. Neither job sent.

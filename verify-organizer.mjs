@@ -89,6 +89,32 @@ function firstHit(origin,dir) {
  }
  return nearest;
 }
+// Reuse the connected-mesh and ray checks for the two drawer shelf parts.
+if (path.endsWith('-drawer-cabinet.stl') || path.endsWith('-drawer.stl')) {
+ const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<0.01,actual+' expected '+expected);
+ if (path.endsWith('-drawer-cabinet.stl')) {
+  [280,230,187.9].forEach((value,i)=>near(hi[i],value));
+  near(lo[2],-25);
+  near(firstHit([75,150,-5],[0,1,0]),10);
+  near(firstHit([75,150,-5],[0,-1,0]),6);
+  for(let col=0;col<3;col++)for(let row=0;row<3;row++){
+   const x=5+130/3+col*275/3, z=10+27.15+row*59.3;
+   near(firstHit([x,-1,z],[0,1,0]),226);
+   for(const sign of [-1,1]){
+    near(firstHit([x,100,z],[sign,0,0]),130/3);
+    near(firstHit([x,100,z],[0,0,sign]),27.15);
+   }
+  }
+ } else {
+  [257/3,225,53.3].forEach((value,i)=>near(hi[i],value));
+  near(lo[1],-18);
+  near(firstHit([40,100,53.3],[0,0,-1]),50.8);
+  for(const sign of [-1,1])near(firstHit([257/6,-12,49],[sign,0,0]),19.05/2);
+  near(firstHit([257/6,-9,60],[0,0,-1]),7.7);
+ }
+ console.log(JSON.stringify({path,watertight:true,components:1,bounds:[lo,hi]}));
+ process.exit(0);
+}
 let rays=0;
 function depthAt(u,v,depth) {
  const point=[u,y0+v*c-d[1],z0+v*c-d[2]];
