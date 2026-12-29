@@ -270,3 +270,15 @@ Each level carries three 40 mm computer fans, two 40 mm power supply fans and se
 | Front | Rear |
 | --- | --- |
 | ![Dual GN100 Portal](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute_front.png) | ![External fan mounts](https://github.com/JeremyProffittOrg/3d-shelves/releases/latest/download/77-inch-industrial-shelves-compute_rear.png) |
+
+## Notched block
+
+2 x 4 x 1/2 inch block with a 45/45 degree notch across one end and a 60/30 degree notch, 4 mm below the top, on the other. Print it on its 4 x 1/2 inch side.
+
+[Dimensions](notched-block.md) · [Source](notched-block.scad)
+
+## Bowed-hole puck
+
+3.15 inch round, 1 inch tall puck. The center hole is 1 inch wide at both faces and bows out to 1.25 inch at mid-height.
+
+[Dimensions](bowed-puck.md) · [Source](bowed-puck.scad)
