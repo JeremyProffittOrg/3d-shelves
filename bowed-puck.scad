@@ -1,5 +1,5 @@
 /**
- * bowed-puck.scad — 3.15 inch round, 1 inch tall puck with a 1 inch center
+ * bowed-puck.scad — 2.90 inch round, 1 inch tall puck with a 1 inch center
  * hole. The hole wall bows outward, so the hole is widest at mid-height.
  *
  * Coordinate System:
@@ -13,7 +13,7 @@
  *
  * | Component  | Final Origin [X,Y,Z] | Final Size                  | Notes                      |
  * |------------|----------------------|-----------------------------|----------------------------|
- * | puck       | [0, 0, 0]            | dia 80.01, height 25.4      | Main body                  |
+ * | puck       | [0, 0, 0]            | dia 73.66, height 25.4      | Main body                  |
  * | bowed_hole | [0, 0, 0]            | dia 25.4 ends, 31.75 middle | Circular-arc wall, through |
  */
 
@@ -25,7 +25,7 @@ $fn = 180;
 mm_per_inch = 25.4;
 
 // --- puck body ---
-puck_dia_mm    = 3.15 * mm_per_inch;
+puck_dia_mm    = 2.90 * mm_per_inch;
 puck_height_mm = 1.0 * mm_per_inch;
 
 // --- bowed hole ---

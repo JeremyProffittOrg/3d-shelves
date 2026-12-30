@@ -279,7 +279,7 @@ Each level carries three 40 mm computer fans, two 40 mm power supply fans and se
 
 ## Bowed-hole puck
 
-3.15 inch round, 1 inch tall puck. The center hole is 1 inch wide at both faces and bows out to 1.25 inch at mid-height.
+2.90 inch round, 1 inch tall puck. The center hole is 1 inch wide at both faces and bows out to 1.25 inch at mid-height.
 
 [Dimensions](bowed-puck.md) · [Source](bowed-puck.scad)
 

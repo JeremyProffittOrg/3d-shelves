@@ -1,13 +1,13 @@
 # bowed-puck
 
 ## Overview
-A 3.15 inch round, 1 inch tall puck with a 1 inch center hole. The hole wall bows outward and is widest at mid-height.
+A 2.90 inch round, 1 inch tall puck with a 1 inch center hole. The hole wall bows outward and is widest at mid-height.
 
 ## Dimensions
 
 | Variable | Value | Controls |
 |---|---|---|
-| `puck_dia_mm` | 80.01 | Outside diameter (3.15 in) |
+| `puck_dia_mm` | 73.66 | Outside diameter (2.90 in) |
 | `puck_height_mm` | 25.4 | Height (1 in) |
 | `hole_end_dia_mm` | 25.4 | Hole diameter at both faces (1 in) |
 | `hole_mid_dia_mm` | 31.75 | Hole diameter at mid-height (1.25 in, assumed) |
@@ -31,3 +31,4 @@ Print flat, with no supports. PLA or PETG, 20-30 % infill.
 
 ## Changelog
 - 2026-12-29: First version.
+- 2026-12-30: Diameter reduced by 1/4 inch, from 3.15 to 2.90 inch.
