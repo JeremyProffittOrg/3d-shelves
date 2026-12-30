@@ -288,3 +288,9 @@ Each level carries three 40 mm computer fans, two 40 mm power supply fans and se
 Snap-on clip for a wine bottle neck of about 29 mm, 25 mm wide along the neck. Print it flat, with no supports.
 
 [Dimensions](bottle-neck-clip.md) · [Source](bottle-neck-clip.scad)
+
+## Labeled wine bottle neck clip
+
+Snap-on clip with flush EVO or BV wording, optional lines and optional TPU grip bands. It wraps 242 degrees around a neck of about 29 mm.
+
+[Options and dimensions](bottle-neck-clip-label.md) · [Source](bottle-neck-clip-label.scad)
